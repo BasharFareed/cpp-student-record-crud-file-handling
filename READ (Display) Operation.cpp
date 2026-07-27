@@ -1,0 +1,47 @@
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    ifstream file;
+
+    // Open file in input mode
+    file.open("students.txt");
+
+    // Check if file opened successfully
+    if (!file) {
+        cout << "Error: Unable to open students.txt file!" << endl;
+        return 1;
+    }
+
+    int rollNo;
+    string name;
+    float marks;
+    int count = 0;
+
+    // Table Header
+    cout << "\n----- Student Records -----\n";
+    cout << left << setw(10) << "RollNo"
+         << setw(15) << "Name"
+         << setw(10) << "Marks" << endl;
+
+    cout << "----------------------------------\n";
+
+    // Read file until EOF
+    while (file >> rollNo >> name >> marks) {
+        cout << left << setw(10) << rollNo
+             << setw(15) << name
+             << setw(10) << marks << endl;
+
+        count++; // increment record count
+    }
+
+    // Close file
+    file.close();
+
+    // Display total records
+    cout << "\nTotal Records: " << count << endl;
+
+    return 0;
+}
